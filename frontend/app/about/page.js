@@ -1,19 +1,22 @@
+import { getPageMetadata } from '@/lib/seo';
 import { FiCheckCircle, FiTarget, FiEye, FiHeart } from 'react-icons/fi';
 import { FaBrain } from 'react-icons/fa';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/about', {
     title: 'About Us',
-    description: 'Learn about Neurocare Clinic and Dr Neeraj Kumar, Senior Consultant Neurologist in Vasant Kunj, New Delhi — our mission, values and patient-first neurology care.',
-    alternates: { canonical: `${SITE_URL}/about` }
-  };
+    description:
+      'Learn about Neurocare Clinic and Dr Neeraj Kumar, Senior Consultant Neurologist in Vasant Kunj, New Delhi — our mission, values and patient-first neurology care.'
+  });
 }
 
 export default function AboutPage() {
   return (
     <>
+      <PageSchema path="/about" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about' }])} />
 
       {/* Header */}

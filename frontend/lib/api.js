@@ -42,6 +42,12 @@ export const getSettings = () => apiFetch('/settings', { revalidate: 3600 });
 export const getCmsPage = (key) => apiFetch(`/cms/${key}`, { revalidate: 3600 });
 export const getHeroBanners = () => apiFetch('/hero-banners');
 
+// Dynamic pages (admin-created) + SEO of built-in pages
+export const getDynamicPages = () => apiFetch('/pages', { revalidate: 60 });
+export const getDynamicPage = (path) => apiFetch(`/pages/by-path?path=${encodeURIComponent(path)}`, { revalidate: 60 });
+export const getPageSeo = (path) => apiFetch(`/page-seo?path=${encodeURIComponent(path)}`, { revalidate: 60 });
+export const getAllPageSeo = () => apiFetch('/page-seo', { revalidate: 60 });
+
 export const getAvailableSlots = (doctor_id, clinic_id, service_id, date) =>
   apiFetch(`/appointments/available-slots?doctor_id=${doctor_id}&clinic_id=${clinic_id}&service_id=${service_id}&date=${date}`, {
     cache: 'no-store'

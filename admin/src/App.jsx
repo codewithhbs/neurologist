@@ -14,6 +14,8 @@ import Coupons from './pages/Coupons';
 import Medicines from './pages/Medicines';
 import Equipment from './pages/Equipment';
 import Blogs from './pages/Blogs';
+import DynamicPages from './pages/DynamicPages';
+import PageSeo from './pages/PageSeo';
 import Reviews from './pages/Reviews';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
@@ -56,6 +58,8 @@ export default function App() {
       <Route path="/medicines" element={<ProtectedRoute><Medicines /></ProtectedRoute>} />
       <Route path="/equipment" element={<ProtectedRoute><Equipment /></ProtectedRoute>} />
       <Route path="/blogs" element={<ProtectedRoute><Blogs /></ProtectedRoute>} />
+      <Route path="/dynamic-pages" element={<ProtectedRoute><DynamicPages /></ProtectedRoute>} />
+      <Route path="/page-seo" element={<ProtectedRoute><PageSeo /></ProtectedRoute>} />
       <Route path="/reviews" element={<ProtectedRoute><Reviews /></ProtectedRoute>} />
       <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />

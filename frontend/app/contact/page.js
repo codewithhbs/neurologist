@@ -1,18 +1,20 @@
+import { getPageMetadata } from '@/lib/seo';
 import { FiMapPin, FiPhone, FiMail, FiClock } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { CLINIC } from '@/lib/clinic';
 import { getSettings } from '@/lib/api';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 
 export const revalidate = 3600;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/contact', {
     title: 'Contact Us',
-    description: 'Contact Neurocare Clinic | Dr Neeraj Kumar, Senior Consultant Neurologist in Vasant Kunj, New Delhi. Call, WhatsApp or visit us to book your consultation.',
-    alternates: { canonical: `${SITE_URL}/contact` }
-  };
+    description:
+      'Contact Neurocare Clinic | Dr Neeraj Kumar, Senior Consultant Neurologist in Vasant Kunj, New Delhi. Call, WhatsApp or visit us to book your consultation.'
+  });
 }
 
 export default async function ContactPage() {
@@ -21,6 +23,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <PageSchema path="/contact" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact Us', path: '/contact' }])} />
 
       {/* Header */}

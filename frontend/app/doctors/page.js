@@ -1,16 +1,18 @@
+import { getPageMetadata } from '@/lib/seo';
 import { getDoctors } from '@/lib/api';
 import DoctorCard from '@/components/DoctorCard';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/doctors', {
     title: 'Our Doctor',
-    description: 'Meet Dr Neeraj Kumar, Senior Consultant Neurologist at Neurocare Clinic, Vasant Kunj, New Delhi — MBBS, MD (Medicine), DM (Neurology).',
-    alternates: { canonical: `${SITE_URL}/doctors` }
-  };
+    description:
+      'Meet Dr Neeraj Kumar, Senior Consultant Neurologist at Neurocare Clinic, Vasant Kunj, New Delhi — MBBS, MD (Medicine), DM (Neurology).'
+  });
 }
 
 export default async function DoctorsPage() {
@@ -19,6 +21,7 @@ export default async function DoctorsPage() {
 
   return (
     <>
+      <PageSchema path="/doctors" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Doctors', path: '/doctors' }])} />
 
       {/* Header */}

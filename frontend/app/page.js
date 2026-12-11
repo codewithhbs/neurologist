@@ -28,6 +28,7 @@ import {
 } from "@/lib/api";
 import ServiceCard from "@/components/ServiceCard";
 import JsonLd from "@/components/JsonLd";
+import PageSchema from "@/components/PageSchema";
 import { breadcrumbSchema } from "@/lib/schema";
 import { CLINIC } from "@/lib/clinic";
 import FeatureStrip from "@/components/FeatureStrip";
@@ -35,8 +36,20 @@ import HeroBannerSlider from "@/components/HeroBannerSlider";
 import Testimonials from "@/components/Testimonials";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import MeetOurTeam from "@/components/MeetOurTeam";
+import { getPageMetadata } from "@/lib/seo";
 
 export const revalidate = 120;
+
+export async function generateMetadata() {
+  return getPageMetadata("/", {
+    title: {
+      absolute:
+        "Neurocare Clinic | Dr Neeraj Kumar - Senior Consultant Neurologist in Vasant Kunj, New Delhi",
+    },
+    description:
+      "Expert neurology care in Vasant Kunj, New Delhi by Dr Neeraj Kumar, Senior Consultant Neurologist. Migraine, epilepsy, stroke, Parkinson's disease, nerve disorders, back pain, memory problems and vertigo. Book your appointment today.",
+  });
+}
 
 const hasImage = (b) =>
   typeof b?.image_url === "string" && b.image_url.trim() !== "";
@@ -263,6 +276,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <PageSchema path="/" />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }])} />
       <JsonLd data={faqSchema} />
 

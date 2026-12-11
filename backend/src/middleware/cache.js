@@ -14,6 +14,8 @@ const INVALIDATION_MAP = [
   [/^\/clinics/, ['clinics', 'doctors', 'slots', 'seo']],
   [/^\/services/, ['services', 'doctors', 'slots', 'seo']],
   [/^\/blogs/, ['blogs', 'seo']],
+  [/^\/pages/, ['pages', 'seo']],
+  [/^\/page-seo/, ['seo', 'pages']],
   [/^\/(coupons|offers)/, ['offers']],
   [/^\/reviews/, ['reviews', 'doctors', 'clinics']],
   [/^\/(settings|cms|seo)/, ['settings', 'cms', 'seo']],

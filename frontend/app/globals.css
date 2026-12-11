@@ -70,3 +70,27 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ---------- Dynamic pages (HTML written in the admin Jodit editor) ---------- */
+.cms-content { color: #334155; line-height: 1.8; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.cms-content > :first-child { margin-top: 0; }
+.cms-content h1, .cms-content h2, .cms-content h3, .cms-content h4 { color: #0f172a; font-weight: 800; line-height: 1.25; margin: 2rem 0 0.75rem; }
+.cms-content h1 { font-size: 2rem; }
+.cms-content h2 { font-size: 1.6rem; }
+.cms-content h3 { font-size: 1.3rem; }
+.cms-content h4 { font-size: 1.1rem; }
+.cms-content p { margin: 0 0 1.1rem; }
+.cms-content a { color: #0d5ca8; text-decoration: underline; text-underline-offset: 2px; }
+.cms-content a:hover { color: #11417e; }
+.cms-content ul, .cms-content ol { margin: 0 0 1.1rem 1.5rem; }
+.cms-content ul { list-style: disc; }
+.cms-content ol { list-style: decimal; }
+.cms-content li { margin: 0.3rem 0; }
+.cms-content img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.25rem 0; }
+.cms-content blockquote { border-left: 4px solid #26b7aa; background: #f0fbfa; padding: 0.75rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+.cms-content table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; display: block; overflow-x: auto; }
+.cms-content th, .cms-content td { border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; text-align: left; }
+.cms-content th { background: #f1f5f9; font-weight: 700; }
+.cms-content hr { border: 0; border-top: 1px solid #e2e8f0; margin: 2rem 0; }
+.cms-content iframe, .cms-content video { max-width: 100%; border-radius: 0.75rem; }
+.cms-content pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 1.25rem 0; }

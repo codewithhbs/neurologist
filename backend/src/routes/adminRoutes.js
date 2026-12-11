@@ -20,6 +20,7 @@ const uploadController = require('../controllers/uploadController');
 const reportController = require('../controllers/reportController');
 const onboardingController = require('../controllers/onboardingController');
 const heroBannerController = require('../controllers/heroBannerController');
+const pageController = require('../controllers/pageController');
 const cacheController = require('../controllers/cacheController');
 const receptionistController = require('../controllers/receptionistController');
 
@@ -160,6 +161,19 @@ router.put('/settings', allowRoles('superadmin', 'manager'), settingsController.
 router.get('/cms', settingsController.adminGetAllCmsPages);
 router.put('/cms/:pageKey', allowRoles('superadmin', 'manager'), settingsController.upsertCmsPage);
 router.put('/seo', allowRoles('superadmin', 'manager'), settingsController.upsertSeoMeta);
+
+// ---- Dynamic Pages ----
+router.get('/pages', pageController.adminListPages);
+router.get('/pages/:id', pageController.adminGetPage);
+router.post('/pages', allowRoles('superadmin', 'manager'), pageController.createPage);
+router.put('/pages/:id', allowRoles('superadmin', 'manager'), pageController.updatePage);
+router.delete('/pages/:id', allowRoles('superadmin'), pageController.deletePage);
+
+// ---- SEO of built-in website pages ----
+router.get('/page-seo', pageController.adminListPageSeo);
+router.post('/page-seo', allowRoles('superadmin', 'manager'), pageController.createPageSeo);
+router.put('/page-seo/:id', allowRoles('superadmin', 'manager'), pageController.updatePageSeo);
+router.delete('/page-seo/:id', allowRoles('superadmin'), pageController.deletePageSeo);
 
 // ---- Upload (Cloudinary) ----
 router.post('/upload/:folder', (req, res, next) => { req.uploadFolder = req.params.folder; next(); }, upload.single('file'), uploadController.uploadFile);

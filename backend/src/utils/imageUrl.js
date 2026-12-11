@@ -18,6 +18,8 @@ const IMAGE_KEYS = new Set([
   'image_url',
   'cover_image_url',
   'og_image',
+  'twitter_image',
+  'featured_image',
   'logo_url',
   'pdf_url',
   'attachment_urls'

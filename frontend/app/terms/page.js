@@ -1,4 +1,8 @@
-export const metadata = { title: 'Terms & Conditions', robots: { index: false } };
+import { getPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata() {
+  return getPageMetadata('/terms', { title: 'Terms & Conditions', robots: { index: false } });
+}
 
 export default function Terms() {
   return (

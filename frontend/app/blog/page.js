@@ -1,17 +1,19 @@
+import { getPageMetadata } from '@/lib/seo';
 import { getBlogs } from '@/lib/api';
 import BlogCard from '@/components/BlogCard';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/blog', {
     title: 'Neurology Blog & Health Tips',
-    description: 'Tips, news and insights on brain, nerve and spine health from Neurocare Clinic, Vasant Kunj, New Delhi.',
-    alternates: { canonical: `${SITE_URL}/blog` }
-  };
+    description:
+      'Tips, news and insights on brain, nerve and spine health from Neurocare Clinic, Vasant Kunj, New Delhi.'
+  });
 }
 
 export default async function BlogPage({ searchParams }) {
@@ -23,6 +25,7 @@ export default async function BlogPage({ searchParams }) {
 
   return (
     <>
+      <PageSchema path="/blog" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />
 
       {/* Header */}

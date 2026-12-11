@@ -1,16 +1,18 @@
+import { getPageMetadata } from '@/lib/seo';
 import { getServices, getServiceCategories } from '@/lib/api';
 import ServiceCard from '@/components/ServiceCard';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/services', {
     title: 'Neurology Treatments & Services',
-    description: 'Explore neurology treatments at Neurocare Clinic, Vasant Kunj, Delhi — epilepsy, headache and migraine, Parkinson’s disease, neuropathy, paralysis, vertigo, memory disorders and more.',
-    alternates: { canonical: `${SITE_URL}/services` }
-  };
+    description:
+      'Explore neurology treatments at Neurocare Clinic, Vasant Kunj, Delhi — epilepsy, headache and migraine, Parkinson’s disease, neuropathy, paralysis, vertigo, memory disorders and more.'
+  });
 }
 
 export default async function ServicesPage() {
@@ -24,6 +26,7 @@ export default async function ServicesPage() {
 
   return (
     <>
+      <PageSchema path="/services" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />
 
       {/* Header */}

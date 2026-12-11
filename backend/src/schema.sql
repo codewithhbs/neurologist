@@ -586,6 +586,68 @@ CREATE TABLE IF NOT EXISTS seo_meta (
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- ---------------- DYNAMIC PAGES + PAGE SEO ----------------
+-- (also created by:  npm run migrate:pages)
+CREATE TABLE IF NOT EXISTS dynamic_pages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  slug VARCHAR(300) NOT NULL UNIQUE,
+  excerpt VARCHAR(500) NULL,
+  content LONGTEXT NULL,
+  featured_image VARCHAR(500) NULL,
+  show_hero TINYINT(1) NOT NULL DEFAULT 1,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  published_at DATETIME NULL,
+  meta_title VARCHAR(255) NULL,
+  meta_description VARCHAR(500) NULL,
+  meta_keywords VARCHAR(500) NULL,
+  canonical_url VARCHAR(500) NULL,
+  robots_index TINYINT(1) NOT NULL DEFAULT 1,
+  robots_follow TINYINT(1) NOT NULL DEFAULT 1,
+  og_title VARCHAR(255) NULL,
+  og_description VARCHAR(500) NULL,
+  og_image VARCHAR(500) NULL,
+  og_type VARCHAR(30) NOT NULL DEFAULT 'website',
+  twitter_card VARCHAR(30) NOT NULL DEFAULT 'summary_large_image',
+  twitter_title VARCHAR(255) NULL,
+  twitter_description VARCHAR(500) NULL,
+  twitter_image VARCHAR(500) NULL,
+  schema_json LONGTEXT NULL,
+  sitemap_include TINYINT(1) NOT NULL DEFAULT 1,
+  sitemap_changefreq VARCHAR(20) NOT NULL DEFAULT 'monthly',
+  sitemap_priority DECIMAL(2,1) NOT NULL DEFAULT 0.5,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_dynamic_pages_status (status)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS page_seo (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  path VARCHAR(300) NOT NULL UNIQUE,
+  name VARCHAR(150) NOT NULL,
+  is_system TINYINT(1) NOT NULL DEFAULT 0,
+  meta_title VARCHAR(255) NULL,
+  meta_description VARCHAR(500) NULL,
+  meta_keywords VARCHAR(500) NULL,
+  canonical_url VARCHAR(500) NULL,
+  robots_index TINYINT(1) NOT NULL DEFAULT 1,
+  robots_follow TINYINT(1) NOT NULL DEFAULT 1,
+  og_title VARCHAR(255) NULL,
+  og_description VARCHAR(500) NULL,
+  og_image VARCHAR(500) NULL,
+  og_type VARCHAR(30) NOT NULL DEFAULT 'website',
+  twitter_card VARCHAR(30) NOT NULL DEFAULT 'summary_large_image',
+  twitter_title VARCHAR(255) NULL,
+  twitter_description VARCHAR(500) NULL,
+  twitter_image VARCHAR(500) NULL,
+  schema_json LONGTEXT NULL,
+  sitemap_include TINYINT(1) NOT NULL DEFAULT 1,
+  sitemap_changefreq VARCHAR(20) NOT NULL DEFAULT 'monthly',
+  sitemap_priority DECIMAL(2,1) NOT NULL DEFAULT 0.5,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- ---------------- HERO BANNERS (homepage banner slider) ----------------
 CREATE TABLE IF NOT EXISTS hero_banners (
   id INT AUTO_INCREMENT PRIMARY KEY,

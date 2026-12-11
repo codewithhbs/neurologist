@@ -16,6 +16,7 @@ const NAMESPACES = [
   'settings',
   'cms',
   'seo',
+  'pages',
   'slots',
   'onboarding',
   'hero-banners'

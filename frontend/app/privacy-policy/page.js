@@ -1,4 +1,8 @@
-export const metadata = { title: 'Privacy Policy', robots: { index: false } };
+import { getPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata() {
+  return getPageMetadata('/privacy-policy', { title: 'Privacy Policy', robots: { index: false } });
+}
 
 export default function PrivacyPolicy() {
   return (

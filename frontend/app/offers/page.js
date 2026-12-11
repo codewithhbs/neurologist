@@ -1,18 +1,20 @@
+import { getPageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getOffers } from '@/lib/api';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 import { FiTag } from 'react-icons/fi';
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/offers', {
     title: 'Offers & Discounts',
-    description: 'Current offers and discount coupons at Neurocare Clinic, Vasant Kunj, New Delhi.',
-    alternates: { canonical: `${SITE_URL}/offers` }
-  };
+    description:
+      'Current offers and discount coupons at Neurocare Clinic, Vasant Kunj, New Delhi.'
+  });
 }
 
 export default async function OffersPage() {
@@ -21,6 +23,7 @@ export default async function OffersPage() {
 
   return (
     <>
+      <PageSchema path="/offers" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Offers', path: '/offers' }])} />
 
       {/* Header */}

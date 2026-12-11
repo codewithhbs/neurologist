@@ -1,17 +1,19 @@
+import { getPageMetadata } from '@/lib/seo';
 import { FiStar } from 'react-icons/fi';
 import { getReviews } from '@/lib/api';
 import TestimonialCard from '@/components/TestimonialCard';
 import JsonLd from '@/components/JsonLd';
+import PageSchema from '@/components/PageSchema';
 import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/reviews', {
     title: 'Patient Reviews & Testimonials',
-    description: 'Read what patients say about their experience with Dr Neeraj Kumar at Neurocare Clinic, Vasant Kunj, New Delhi.',
-    alternates: { canonical: `${SITE_URL}/reviews` }
-  };
+    description:
+      'Read what patients say about their experience with Dr Neeraj Kumar at Neurocare Clinic, Vasant Kunj, New Delhi.'
+  });
 }
 
 export default async function ReviewsPage() {
@@ -21,6 +23,7 @@ export default async function ReviewsPage() {
 
   return (
     <>
+      <PageSchema path="/reviews" />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }])} />
 
       <section className="bg-brand-50 py-12">

@@ -18,6 +18,7 @@ import {
   FiSmartphone,
   FiImage,
   FiUserPlus,
+  FiLayout,
 } from "react-icons/fi";
 
 const NAV = [
@@ -36,6 +37,8 @@ const NAV = [
   { to: "/medicines", label: "Medicines", icon: FiPackage },
   { to: "/equipment", label: "Equipment", icon: FiTool },
   { to: "/blogs", label: "Blogs", icon: FiFileText },
+  { to: "/dynamic-pages", label: "Dynamic Pages", icon: FiLayout },
+  { to: "/page-seo", label: "Page SEO", icon: FiSearch },
   { to: "/receptionists", label: "Receptionists", icon: FiUserPlus },
 
   { to: "/reviews", label: "Reviews", icon: FiStar },

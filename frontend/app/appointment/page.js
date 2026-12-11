@@ -1,3 +1,4 @@
+import { getPageMetadata } from '@/lib/seo';
 import { Suspense } from 'react';
 import { getClinics, getDoctors } from '@/lib/api';
 import JsonLd from '@/components/JsonLd';
@@ -5,13 +6,12 @@ import { breadcrumbSchema, SITE_URL } from '@/lib/schema';
 import BookingWizard from '@/components/BookingWizard';
 
 export async function generateMetadata() {
-  return {
+  return getPageMetadata('/appointment', {
     title: 'Book Appointment',
     description:
       'Book your neurology appointment online with Dr Neeraj Kumar at Neurocare Clinic, Vasant Kunj, New Delhi. Choose your preferred time slot.',
-    alternates: { canonical: `${SITE_URL}/appointment` },
-    robots: { index: false, follow: true },
-  };
+    robots: { index: false, follow: true }
+  });
 }
 
 export default async function AppointmentPage() {

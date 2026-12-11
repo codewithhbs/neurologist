@@ -10,6 +10,7 @@ const settingsController = require('../controllers/settingsController');
 const appointmentController = require('../controllers/appointmentController');
 const onboardingController = require('../controllers/onboardingController');
 const heroBannerController = require('../controllers/heroBannerController');
+const pageController = require('../controllers/pageController');
 
 const { cacheRoute } = require('../middleware/cache');
 
@@ -47,6 +48,12 @@ router.get('/reviews', cacheRoute('reviews', MED), reviewController.getPublicRev
 router.get('/settings', cacheRoute('settings', LONG), settingsController.getPublicSettings);
 router.get('/cms/:pageKey', cacheRoute('cms', LONG), settingsController.getCmsPage);
 router.get('/seo/:entityType/:entityId', cacheRoute('seo', LONG), settingsController.getSeoMeta);
+
+// Dynamic pages (admin-created) + SEO of built-in pages
+// NB: /pages/by-path must stay above any future /pages/:slug route
+router.get('/pages', cacheRoute('pages', MED), pageController.listPublished);
+router.get('/pages/by-path', cacheRoute('pages', MED), pageController.getPublishedByPath);
+router.get('/page-seo', cacheRoute('seo', MED), pageController.getPageSeo);
 
 // Available slots (public, used before login too) - short TTL, bookings change these
 router.get('/appointments/available-slots', cacheRoute('slots', SHORT), appointmentController.getAvailableSlots);
