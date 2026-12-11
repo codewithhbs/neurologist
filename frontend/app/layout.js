@@ -13,11 +13,11 @@ export async function generateMetadata() {
     metadataBase: new URL(SITE_URL),
     title: {
       default:
-        "Neurocare Clinic | Dr Neeraj Kumar - Senior Consultant Neurologist in Vasant Kunj, New Delhi",
+        "Neurologist in Vasant Kunj | Neurocare Clinic ",
       template: "%s | Neurocare Clinic",
     },
     description:
-      "Expert neurology care in Vasant Kunj, New Delhi by Dr Neeraj Kumar, Senior Consultant Neurologist. Migraine, epilepsy, stroke, Parkinson's disease, nerve disorders, back pain, memory problems and vertigo. Book your appointment today.",
+      "Visit Neurocare Clinic for expert neurological care by Dr. Neeraj Kumar, a senior neurologist in Vasant Kunj, New Delhi. Book an appointment on @7042564433",
     alternates: {
       canonical: "/",
     },
@@ -37,6 +37,12 @@ export async function generateMetadata() {
       apple: "/apple-touch-icon.png",
       shortcut: "/favicon.ico",
     },
+
+
+    verification: {
+      google: "-QLTOS1Ppjh7rPppvLnBt88mMpbWqYMFHgPCtDgjZsA",
+    },
+
     manifest: "/site.webmanifest",
   };
 }
