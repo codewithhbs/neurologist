@@ -7,6 +7,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/seed.js",
+    "migrate:pages": "node src/migrations/dynamicPagesAndSeo.js",
+    "seed:seo": "node src/seedPageSeo.js",
     "db:repair": "node scripts/repairProductionDb.js",
     "fix-images": "node scripts/normalizeImagePaths.js"
   },
